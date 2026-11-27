@@ -616,3 +616,76 @@ h3 { font: 800 28px/1.05 var(--display); text-transform: uppercase; overflow-wra
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Финальный экран «КОНЕЦ» поверх всего сайта ---------- */
+html:has(.finale) { overflow: hidden; }
+.finale {
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden; display: grid; place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgb(255 200 61 / .16), transparent 55%),
+    radial-gradient(circle at 8% 90%, rgb(53 219 166 / .28), transparent 40%),
+    radial-gradient(circle at 92% 90%, rgb(255 95 78 / .28), transparent 40%),
+    #050608;
+  animation: finale-fade .9s ease-out both;
+}
+.finale::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px);
+}
+.finale::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / .85));
+}
+.finale-hero {
+  position: absolute; bottom: -8vh; height: 105vh; max-width: none; z-index: 1;
+  filter: grayscale(.8) brightness(.3) contrast(1.1); opacity: 0; animation: finale-hero 1.6s .3s ease-out forwards;
+}
+.finale-hero.l { left: -24vw; }
+.finale-hero.r { right: -24vw; transform: scaleX(-1); }
+.finale-glow {
+  position: absolute; left: 50%; top: 50%; width: 120vmin; height: 120vmin; z-index: 1; transform: translate(-50%, -50%);
+  background: conic-gradient(from 0deg, transparent, rgb(255 200 61 / .1), transparent 30%, rgb(255 200 61 / .08), transparent 60%);
+  border-radius: 50%; filter: blur(30px); animation: finale-spin 24s linear infinite;
+}
+.finale-in { position: relative; z-index: 2; text-align: center; padding: 0 16px; }
+.finale-brand {
+  font: 900 clamp(18px, 3vw, 30px)/1 var(--display); text-transform: uppercase; letter-spacing: .35em; color: #c6cbd4;
+  opacity: 0; animation: finale-up .8s .4s ease-out forwards;
+}
+.finale-brand b { color: var(--signal); }
+.finale-word {
+  margin-top: 1vh; display: flex; justify-content: center; gap: .02em;
+  font: 900 clamp(110px, 30vw, 380px)/.82 var(--display); text-transform: uppercase; color: var(--signal);
+  text-shadow: 0 0 40px rgb(255 200 61 / .45), 0 0 120px rgb(255 120 40 / .3), 0 10px 0 #6b4a00;
+}
+.finale-word span { display: inline-block; opacity: 0; animation: finale-drop .7s cubic-bezier(.2, 1.6, .4, 1) forwards, finale-flicker 5s 3s infinite; }
+.finale-word span:nth-child(1) { animation-delay: .9s, 3.0s; }
+.finale-word span:nth-child(2) { animation-delay: 1.05s, 4.1s; }
+.finale-word span:nth-child(3) { animation-delay: 1.2s, 3.6s; }
+.finale-word span:nth-child(4) { animation-delay: 1.35s, 4.7s; }
+.finale-word span:nth-child(5) { animation-delay: 1.5s, 3.3s; }
+.finale-line {
+  height: 3px; width: min(70vw, 620px); margin: 3vh auto 0;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  transform: scaleX(0); animation: finale-line .9s 2.1s ease-out forwards;
+}
+.finale-sub {
+  margin-top: 2.2vh; font: 800 clamp(16px, 2.4vw, 26px)/1.2 var(--display); text-transform: uppercase; letter-spacing: .2em; color: var(--dim);
+  opacity: 0; animation: finale-up .8s 2.5s ease-out forwards;
+}
+@keyframes finale-fade { from { opacity: 0; } }
+@keyframes finale-hero { to { opacity: 1; } }
+@keyframes finale-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes finale-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes finale-drop { from { opacity: 0; transform: translateY(-60px) scale(1.6); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes finale-line { to { transform: scaleX(1); } }
+@keyframes finale-flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .35; } 95% { opacity: 1; } 96% { opacity: .55; } }
+@media (max-width: 640px) {
+  .finale-hero { height: 52vh; bottom: -2vh; }
+  .finale-hero.l { left: -75vw; }
+  .finale-hero.r { right: -75vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-hero, .finale-brand, .finale-word span, .finale-sub { opacity: 1 !important; }
+  .finale-line { transform: none !important; }
+}

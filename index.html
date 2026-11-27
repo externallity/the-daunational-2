@@ -16,6 +16,18 @@
 <body>
   <div id="app"><p class="boot">Загружаем турнир…</p></div>
   <noscript><p class="boot">Для работы сайта нужен JavaScript.</p></noscript>
+  <!-- Финальный экран поверх всего сайта. Убрать: удалить этот блок. -->
+  <div class="finale" role="dialog" aria-modal="true" aria-label="Конец турнира">
+    <img class="finale-hero l" src="assets/renders/sven.webp" alt="">
+    <img class="finale-hero r" src="assets/renders/lina.webp" alt="">
+    <div class="finale-glow"></div>
+    <div class="finale-in">
+      <p class="finale-brand">The Daunational <b>2</b></p>
+      <h1 class="finale-word" aria-label="Конец"><span>К</span><span>О</span><span>Н</span><span>Е</span><span>Ц</span></h1>
+      <p class="finale-line"></p>
+      <p class="finale-sub">Спасибо всем, кто играл</p>
+    </div>
+  </div>
   <script src="assets/vendor/supabase.js"></script>
   <script type="module" src="assets/js/main.js"></script>
 </body>
