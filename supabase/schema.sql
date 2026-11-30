@@ -517,7 +517,7 @@ begin
                               case when v_win then 1 else 0 end, case when v_win then 0 else 1 end, 0, 1);
       end loop;
     end loop;
-    perform public._award(public._nick(s, p_mvp), 20, 0, 0, 1, 0);
+    perform public._award(public._nick(s, p_mvp), 30, 0, 0, 1, 0);
     perform public._record_match(v_room.code, s, p_winner, p_mvp);
   end if;
 
